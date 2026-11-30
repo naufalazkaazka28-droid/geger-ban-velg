@@ -105,7 +105,7 @@ export default function Home() {
               <p>
                 Melayani warga sekitar
                 <br />
-                <strong>Banjaranyar & sekitarnya</strong>
+                <strong>Banjaranyar, baureno dan bojonegoro</strong>
               </p>
             </div>
             <TireMark className="hero-tire-doodle" />

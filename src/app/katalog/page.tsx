@@ -192,7 +192,7 @@ export default function CatalogPage() {
                   <p className="eyebrow"><span className="eyebrow-line" />KATEGORI TAMBAHAN</p>
                   <h3 id="inner-tube-title">Ban dalam</h3>
                 </div>
-                <span className="inner-tube-stamp" aria-hidden="true">RING<br />DALAM</span>
+                <span className="inner-tube-stamp" aria-hidden="true">BAN<br />DALAM</span>
               </div>
               <div className="inner-tube-grid">
                 {innerTubePrices.map((item) => (
