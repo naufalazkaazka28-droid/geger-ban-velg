@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "../ui/reveal";
 
 const whatsappUrl =
   "https://wa.me/6288225472707?text=Halo%20Geger%20Ban%20%26%20Velg%2C%20saya%20ingin%20tanya%20stok%20ban%20baru.";
@@ -128,7 +129,7 @@ export default function CatalogPage() {
       </header>
 
       <main className="catalog-page">
-        <section className="catalog-hero section-wrap">
+        <Reveal as="section" className="catalog-hero section-wrap">
           <p className="eyebrow">
             <span className="eyebrow-line" />
             GEGER BAN & VELG · BANJARANYAR
@@ -149,7 +150,7 @@ export default function CatalogPage() {
             </div>
           </div>
           <TireMark />
-        </section>
+        </Reveal>
 
         <section className="catalog-list-section">
           <div className="section-wrap">
@@ -163,7 +164,13 @@ export default function CatalogPage() {
 
             <div className="catalog-grid">
               {catalogGroups.map((group) => (
-                <section className="catalog-card" key={group.ring} aria-labelledby={`ring-${group.ring}`}>
+                <Reveal
+                  as="section"
+                  className="catalog-card"
+                  key={group.ring}
+                  aria-labelledby={`ring-${group.ring}`}
+                  delay={Number(group.ring) * 0.025}
+                >
                   <div className="catalog-card-heading">
                     <h3 id={`ring-${group.ring}`}>Ring {group.ring}</h3>
                     <span>{String(group.items.length).padStart(2, "0")} pilihan</span>
@@ -182,7 +189,7 @@ export default function CatalogPage() {
                       </li>
                     ))}
                   </ul>
-                </section>
+                </Reveal>
               ))}
             </div>
 

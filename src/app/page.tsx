@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "./ui/reveal";
 
 const whatsappUrl =
   "https://wa.me/6288225472707?text=Halo%20Geger%20Ban%20%26%20Velg%2C%20saya%20ingin%20tanya%20layanan%20dan%20stok%20ban.";
@@ -74,7 +75,7 @@ export default function Home() {
 
       <main>
         <section className="hero section-wrap" id="beranda">
-          <div className="hero-copy">
+          <Reveal className="hero-copy" delay={0.04}>
             <p className="eyebrow">
               <span className="eyebrow-line" />
               BAN & VELG · BANJARANYAR
@@ -109,9 +110,9 @@ export default function Home() {
               </p>
             </div>
             <TireMark className="hero-tire-doodle" />
-          </div>
+          </Reveal>
 
-          <div className="hero-visual">
+          <Reveal className="hero-visual" delay={0.18}>
             <div className="photo-frame">
               <Image
                 src="/shop-front.jpeg"
@@ -140,7 +141,7 @@ export default function Home() {
               <span>SIAP<br />GAS!</span>
             </div>
             <span className="hero-scribble" aria-hidden="true">✳</span>
-          </div>
+          </Reveal>
         </section>
 
         <div className="ticker" aria-label="Ban, velg, dan layanan bengkel">
@@ -157,7 +158,7 @@ export default function Home() {
         </div>
 
         <section className="services-section section-wrap" id="layanan">
-          <div className="section-heading">
+          <Reveal className="section-heading">
             <div>
               <p className="eyebrow"><span className="eyebrow-line" />BENGKEL KAMI</p>
               <h2>
@@ -170,10 +171,10 @@ export default function Home() {
               Dari tambal sampai bongkar pasang, layanan yang kamu butuhkan ada
               di sini. Tinggal mampir ke bengkel.
             </p>
-          </div>
+          </Reveal>
 
           <div className="service-layout">
-            <div className="service-photo">
+            <Reveal className="service-photo">
               <Image
                 src="/tire-stock.png"
                 alt="Pilihan stok ban bekas di Geger Ban & Velg"
@@ -189,14 +190,14 @@ export default function Home() {
                 </a>
               </div>
               <div className="round-stamp">PILIHAN<br />BAN & VELG</div>
-            </div>
+            </Reveal>
             <div className="service-list">
-              {services.map((service) => (
-                <div className="service-row" key={service.mark}>
+              {services.map((service, index) => (
+                <Reveal className="service-row" delay={index * 0.045} key={service.mark}>
                   <span className="service-mark">{service.mark}</span>
                   <span className="service-name">{service.name}</span>
                   <strong>{service.price}</strong>
-                </div>
+                </Reveal>
               ))}
               <p className="price-footnote">
                 Harga dapat menyesuaikan kondisi dan kebutuhan pengerjaan. Tanyakan
@@ -207,7 +208,7 @@ export default function Home() {
         </section>
 
         <section className="used-tires-section" id="ban-bekas">
-          <div className="used-tires-inner section-wrap">
+          <Reveal className="used-tires-inner section-wrap">
             <div className="used-copy">
               <p className="eyebrow eyebrow-light">
                 <span className="eyebrow-line" />PILIHAN BAN BEKAS
@@ -245,10 +246,10 @@ export default function Home() {
             </div>
             <TireMark className="used-tire-doodle" />
             <span className="used-spark" aria-hidden="true">✳</span>
-          </div>
+          </Reveal>
         </section>
 
-        <section className="about-section section-wrap" id="tentang">
+        <Reveal as="section" className="about-section section-wrap" id="tentang">
           <div className="about-number">01<span>/01</span></div>
           <div className="about-copy">
             <p className="eyebrow"><span className="eyebrow-line" />KENALAN DULU</p>
@@ -279,9 +280,9 @@ export default function Home() {
             </a>
           </div>
           <TireMark className="about-tire-doodle" />
-        </section>
+        </Reveal>
 
-        <section className="contact-banner section-wrap">
+        <Reveal as="section" className="contact-banner section-wrap">
           <div className="contact-decoration">✳</div>
           <div>
             <p className="eyebrow"><span className="eyebrow-line" />ADA YANG BISA KAMI BANTU?</p>
@@ -293,7 +294,7 @@ export default function Home() {
           <a className="button button-dark" href={whatsappUrl} target="_blank" rel="noreferrer">
             WhatsApp · +62 882-2547-2707 <ArrowIcon />
           </a>
-        </section>
+        </Reveal>
       </main>
 
       <footer className="site-footer">
